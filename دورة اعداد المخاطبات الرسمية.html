@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إعداد المخاطبات والكتب الرسمية - المنصة التدريبية التفاعلية</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --primary: #0f3d3e;
+    --primary-light: #1a5f63;
+    --accent: #c89d54;
+    --accent-light: #f4ebd9;
+    --bg: #f5f7f8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --border: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15, 61, 62, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding-bottom: 50px;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    border-bottom: 4px solid var(--accent);
+  }
+
+  header .badge {
+    display: inline-block;
+    background: rgba(200, 157, 84, 0.2);
+    border: 1px solid var(--accent);
+    color: #f8e5be;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  .stats-bar {
+    max-width: 1120px;
+    margin: -18px auto 20px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-right: 4px solid var(--accent);
+  }
+
+  .stat-card span.label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .stat-card span.val {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .nav-tabs {
+    max-width: 1120px;
+    margin: 0 auto 24px;
+    padding: 0 16px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-btn {
+    background: var(--card);
+    color: var(--primary);
+    border: 2px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1 1 210px;
+    max-width: 270px;
+    text-align: center;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+  }
+
+  .nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 14px rgba(15, 61, 62, 0.25);
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .card h2 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sub-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .sub-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .sub-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .sub-panel {
+    display: none;
+  }
+
+  .sub-panel.active {
+    display: block;
+  }
+
+  .blueprint-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 820px) {
+    .blueprint-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .paper-mock {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.03);
+  }
+
+  .paper-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .hotspot {
+    border: 1.5px dashed var(--primary-light);
+    background: #f0fdfa;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.88rem;
+  }
+
+  .hotspot:hover, .hotspot.selected {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    border-style: solid;
+    transform: scale(1.01);
+  }
+
+  .info-inspector {
+    background: #f8fafc;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px;
+    position: sticky;
+    top: 16px;
+  }
+
+  .info-inspector h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+  }
+
+  .rules-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+  }
+
+  .rules-list li {
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border-right: 3px solid var(--primary);
+    font-size: 0.92rem;
+  }
+
+  .search-box {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    margin-bottom: 14px;
+    outline: none;
+  }
+
+  .search-box:focus {
+    border-color: var(--primary);
+  }
+
+  .dict-table-wrap {
+    overflow-x: auto;
+    max-height: 460px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+  }
+
+  th, td {
+    padding: 11px 14px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.93rem;
+  }
+
+  th {
+    background: var(--primary);
+    color: #fff;
+    position: sticky;
+    top: 0;
+  }
+
+  .wrong-txt {
+    color: var(--danger);
+    font-weight: 700;
+    background: #fff5f5;
+  }
+
+  .right-txt {
+    color: var(--success);
+    font-weight: 700;
+    background: #f0fdf4;
+  }
+
+  .doc-viewer {
+    background: #fffdf9;
+    border: 2px solid #d6cbb8;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0;
+    line-height: 2.1;
+    font-size: 1.02rem;
+  }
+
+  .err-token {
+    background: #fef3c7;
+    border-bottom: 2px dashed #d97706;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.2s;
+  }
+
+  .err-token:hover {
+    background: #fde68a;
+  }
+
+  .err-token.fixed {
+    background: var(--success-bg);
+    border-bottom: 2px solid var(--success);
+    color: var(--success);
+    cursor: default;
+  }
+
+  .options-modal {
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    margin-top: 12px;
+  }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.2s;
+  }
+
+  .btn:hover {
+    background: var(--primary-light);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.2s;
+  }
+
+  .btn-accent:hover {
+    filter: brightness(0.95);
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 4px;
+  }
+
+  .btn-outline:hover {
+    background: var(--accent-light);
+  }
+
+  .studio-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .field-group {
+    margin-bottom: 14px;
+  }
+
+  .field-group label {
+    display: block;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+
+  .field-group select,
+  .field-group input,
+  .field-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.96rem;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+  }
+
+  .field-group select:focus,
+  .field-group input:focus,
+  .field-group textarea:focus {
+    border-color: var(--primary);
+  }
+
+  .scenario-banner {
+    background: #f0fdfa;
+    border: 1.5px solid var(--primary-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .review-item {
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-right: 4px solid;
+    font-size: 0.94rem;
+  }
+
+  .review-item.ok {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+
+  .review-item.book-err {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  .review-item.fusha-err {
+    background: var(--warn-bg);
+    border-color: var(--warn);
+    color: #78350f;
+  }
+
+  .score-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.9rem;
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .quiz-modes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .mode-card {
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+  }
+
+  .mode-card:hover, .mode-card.active {
+    border-color: var(--primary);
+    background: #f0fdfa;
+  }
+
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: var(--primary-light);
+    background: #f1f5f9;
+  }
+
+  .quiz-option.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .quiz-option.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .feedback-box {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-weight: 700;
+    display: none;
+  }
+
+  .order-item {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+  }
+
+  .order-controls button {
+    padding: 4px 10px;
+    margin-right: 4px;
+    border-radius: 6px;
+    border: 1px solid #94a3b8;
+    background: #f8fafc;
+    cursor: pointer;
+    font-weight: 800;
+  }
+
+  .app-footer {
+    max-width: 1120px;
+    margin: 36px auto 0;
+    padding: 0 16px;
+  }
+
+  .footer-box {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    border-top: 4px solid var(--accent);
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .footer-contact {
+    line-height: 1.9;
+    font-size: 0.98rem;
+  }
+
+  .footer-contact strong.title {
+    color: #f8e5be;
+    font-size: 1.05rem;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .footer-contact a {
+    color: #f8e5be;
+    text-decoration: none;
+    font-weight: 800;
+    direction: ltr;
+    display: inline-block;
+  }
+
+  .footer-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-download-booklet {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s, filter 0.2s;
+  }
+
+  .btn-download-booklet:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">الدليل التدريبي الإداري التفاعلي</div>
+  <h1>إعداد المخاطبات والكتب الرسمية</h1>
+  <p>منصة تعليمية وتطبيقية شاملة للمراسلات الإدارية، الأوامر الإدارية، مختبر الصياغة الفصيحة، وتصويب الأخطاء الشائعة</p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-card">
+    <span class="label">نقاط الخبرة (XP)</span>
+    <span class="val" id="xpVal">0</span>
+  </div>
+  <div class="stat-card">
+    <span class="label">الرتبة الإدارية</span>
+    <span class="val" id="rankVal">كاتب مبتدئ</span>
+  </div>
+  <div class="stat-card">
+    <span class="label">مراحل التدقيق</span>
+    <span class="val" id="gameProgVal">0 / 4</span>
+  </div>
+  <div class="stat-card">
+    <span class="label">مهام الصياغة المنجزة</span>
+    <span class="val" id="draftProgVal">0</span>
+  </div>
+</div>
+
+<nav class="nav-tabs">
+  <button class="nav-btn active" onclick="switchMainTab('guide', this)">📘 الدليل التفاعلي والمخطط</button>
+  <button class="nav-btn" onclick="switchMainTab('studio', this)">✍️ لعبة صياغة الوثائق</button>
+  <button class="nav-btn" onclick="switchMainTab('game', this)">🕵️ لعبة المدقق الإداري</button>
+  <button class="nav-btn" onclick="switchMainTab('quiz', this)">📝 مركز الاختبارات المتنوعة</button>
+</nav>
+
+<main class="container">
+
+  <!-- SECTION 1: GUIDE -->
+  <section id="guide" class="section active">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid var(--accent-light);">
+        <h2 style="margin-bottom:0; padding-bottom:0; border-bottom:none;">📚 أقسام الكتيب التدريبي</h2>
+        <button class="btn-download-booklet" onclick="downloadBooklet()">📥 تحميل الكتيب التدريبي الكامل</button>
+      </div>
+      <div class="sub-tabs">
+        <button class="sub-btn active" onclick="switchSubTab('ch1', this)">الفصل الأول: المراسلات والكتاب الرسمي</button>
+        <button class="sub-btn" onclick="switchSubTab('ch2', this)">الفصل الثاني: الأوامر الإدارية</button>
+        <button class="sub-btn" onclick="switchSubTab('ch3', this)">الفصل الثالث: قاموس الأخطاء الشائعة</button>
+      </div>
+
+      <!-- Chapter 1 -->
+      <div id="ch1" class="sub-panel active">
+        <p style="margin-bottom:14px; color:var(--muted);">انقر على أي جزء في نموذج الكتاب الرسمي أدناه لاستعراض الضوابط الفنية المعتمدة في الكتيب:</p>
+        <div class="blueprint-grid">
+          <div class="paper-mock">
+            <div class="paper-row">
+              <div class="hotspot selected" onclick="inspectPart('headerRight', this)">
+                <strong>جمهورية العراق</strong><br>اسم الوزارة<br>اسم الدائرة
+              </div>
+              <div class="hotspot" onclick="inspectPart('logoCenter', this)" style="text-align:center;">
+                [ شعار الوزارة ]<br><small>(بدون كتابة تحته)</small>
+              </div>
+              <div class="hotspot" onclick="inspectPart('numLeft', this)">
+                العدد: ١٢٥٤<br>التاريخ: ٢٠٢٦/١٢/١
+              </div>
+            </div>
+
+            <div class="paper-row">
+              <div class="hotspot" onclick="inspectPart('recipient', this)" style="width:100%; font-weight:800;">
+                إلى / معالي الوزير المحترم (مقاس ١٨ غامق)
+              </div>
+            </div>
+
+            <div class="paper-row">
+              <div class="hotspot" onclick="inspectPart('subject', this)" style="width:100%; text-align:center; font-weight:800;">
+                م / إعمام أو موضوع الكتاب الواحد
+              </div>
+            </div>
+
+            <div class="paper-row">
+              <div class="hotspot" onclick="inspectPart('bodyText', this)" style="width:100%;">
+                تحية طيبة...<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;(مسافة Tab) إشارة إلى كتابكم المرقم... نرجو التفضل بالاطلاع واتخاذ ما يلزم... مع فائق الشكر والتقدير. (مقاس ١٦)
+              </div>
+            </div>
+
+            <div class="paper-row">
+              <div class="hotspot" onclick="inspectPart('attachments', this)">
+                <strong>المرافقات :</strong><br>- أوليات المعاملة
+              </div>
+              <div class="hotspot" onclick="inspectPart('signature', this)" style="text-align:center; font-weight:800;">
+                التوقيع<br>الاسم الثلاثي والمنصب (مقاس ١٨)<br>التاريخ
+              </div>
+            </div>
+
+            <div class="paper-row" style="margin-bottom:0;">
+              <div class="hotspot" onclick="inspectPart('copies', this)">
+                نسخة منه إلى :<br>- القسم المعني (مقاس ١٤ غير مسوّد)<br>- اسم الناسخ وسلسلة المراجع
+              </div>
+              <div class="hotspot" onclick="inspectPart('paging', this)">
+                الترقيم: ١ - ٣<br><small>(يمنع كتابة "يتبع")</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-inspector" id="inspectorBox">
+            <h3>الزاوية اليمنى العليا (الترويسة)</h3>
+            <p>تُكتب معلومات الدائرة في الزاوية اليمنى العليا من الخطاب بالتسلسل الرسمي: <strong>جمهورية العراق / اسم الوزارة / اسم الدائرة</strong>، وتكون المسافة العمودية بين سطور الترويسة معقولة (نصف سنتيمتر تقريباً فقط).</p>
+          </div>
+        </div>
+
+        <h3 style="margin:22px 0 12px; color:var(--primary);">📋 خلاصة الضوابط الفنية وقواعد الإجابة (الفصل الأول)</h3>
+        <ul class="rules-list">
+          <li><strong>أنواع المراسلات:</strong> الكتب الرسمية، الإعمام (توجيه لجميع الإدارات بلا افتتاحية)، والمذكرات (تقارير قصيرة موجزة لموضوع واحد).</li>
+          <li><strong>المظهر العام:</strong> يمنع وضع أي ورود أو رسومات، ويمنع الخط اليدوي إلا في الحالات القصوى، مع ترك هوامش مناسبة من الجانبين.</li>
+          <li><strong>الصلاحيات والسرية:</strong> يراعى نظام الصلاحيات وعدم تخطي المرجع المباشر، والكتاب السري يُكتب عليه (سري) أعلى أو أسفل الوسط وعلى المظروف.</li>
+          <li><strong>الإجابة على الكتب:</strong> توحيد الموضوع، ترك مسافة (1 سم) من اليمين قبل الإشارة لرقم الكتاب، واستخدام الترقيم (1، 2) ثم (أ، ب، ج).</li>
+          <li><strong>الأسلوب المهني:</strong> الابتعاد عن عبارات التهديد والوعيد والتعالي والمبالغة (مثل: فريد، رهيب) واستخدام الفوارز بين الجمل.</li>
+          <li><strong>مسؤولية الموقع:</strong> تقع مسؤولية سلامة الكتاب على الموقّع وعليه قراءته بعناية قبل التوقيع.</li>
+        </ul>
+      </div>
+
+      <!-- Chapter 2 -->
+      <div id="ch2" class="sub-panel">
+        <h3 style="color:var(--primary); margin-bottom:10px;">⚖️ ماهية الأوامر الإدارية وحالات إصدارها</h3>
+        <p style="margin-bottom:14px;">هي مجموعة من الأوامر والتعليمات التي تصدرها السلطة الإدارية لتنظيم العمل ومعالجة الحالات الطارئة وفق القانون والتعليمات.</p>
+        <ul class="rules-list" style="margin-bottom:20px;">
+          <li><strong>حالات الإصدار:</strong> التعيين، التقاعد، الفصل من الوظيفة، تشكيل اللجان التحقيقية، فرض العقوبات الانضباطية، ومنح المكافآت المالية.</li>
+          <li><strong>التسلسل بين الوزاري والإداري:</strong> الأمر الإداري دائماً يلحق الأمر الوزاري ولا يجوز العكس، ويُقال: <em>"بناءً على ما جاء بالأمر الوزاري المرقم (...) في / / 20"</em>.</li>
+          <li><strong>تصحيح أمر سابق:</strong> يُستهل بعبارة <em>"لاحقاً للأمر الإداري المرقم (...)"</em> ويمنع قول <em>"لاحقاً لأمرنا"</em>.</li>
+          <li><strong>الجوانب المالية:</strong> كل مكافأة تعني صرفاً وتحتاج إلى أمر من المخول بعد تدقيقها من المدققين الماليين أو المحاسبين القانونيين.</li>
+          <li><strong>الافتتاح والختام:</strong> لا تتضمن الأوامر الإدارية تحية افتتاحية أو ختامية إطلاقاً.</li>
+          <li><strong>قواعد الاستهلال:</strong> تُستخدم (استناداً / تنفيذاً / عملاً) للقوانين والقرارات العليا، وتُستخدم (بناءً على) لكتب الجهات العليا وتوصيات اللجان والمصلحة العامة.</li>
+          <li><strong>محظورات الصياغة:</strong> تجنب عبارة <em>"استناداً إلى الصلاحيات المخولة لنا"</em> واستبدالها بـ <em>"عملاً بالصلاحيات المخولة لنا بموجب الأمر..."</em>، وعدم استخدام كلمة (إشارة) في الأوامر.</li>
+          <li><strong>ضمير الغائب:</strong> يمنع استخدام ضمير المخاطب (لك، إليك، لكم) ويُستخدم ضمير الغائب (إليه، له، لهما، إليهم) مثل: <em>"تقرر منحهم..."</em>.</li>
+        </ul>
+      </div>
+
+      <!-- Chapter 3 -->
+      <div id="ch3" class="sub-panel">
+        <p style="margin-bottom:10px; color:var(--muted);">ابحث في أكثر من 65 عبارة شائعة وردت في الفصل الثالث من الكتيب لتعرف الصواب اللغوي والإداري:</p>
+        <input type="text" id="dictSearch" class="search-box" placeholder="🔍 اكتب كلمة للبحث (مثلاً: طياً، استلمنا، الكفاءة، الغير، متخرج...)" oninput="filterDictionary()">
+        <div class="dict-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:45%;">❌ العبارة الخاطئة (الشائعة)</th>
+                <th style="width:55%;">✅ الصواب الإداري واللغوي</th>
+              </tr>
+            </thead>
+            <tbody id="dictBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DOCUMENT CREATION & FUSHA CORRECTION GAME -->
+  <section id="studio" class="section">
+    <div class="card">
+      <h2>✍️ لعبة صياغة الوثائق الإدارية والتصحيح الفصيح</h2>
+      <p style="color:var(--muted); margin-bottom:14px;">
+        اختر نوع الوثيقة (<strong>أمر إداري</strong> أو <strong>مخاطبة رسمية</strong> أو <strong>مذكرة</strong> أو <strong>مطالعة إدارية</strong>) والمهمة التدريبية، ثم حرّر نص الوثيقة بنفسك. يقوم المصحح بتقييم صياغتك <strong>أولاً وفق ضوابط الكتيب</strong>، و<strong>ثانياً بتصحيح الأخطاء الخارجية أو العبارات غير الواردة في الكتيب وفق قواعد اللغة العربية الفصحى</strong>.
+      </p>
+
+      <div class="studio-controls">
+        <div class="field-group" style="margin-bottom:0;">
+          <label for="docTypeSelect">نوع الوثيقة</label>
+          <select id="docTypeSelect" onchange="loadDraftScenario()">
+            <option value="order">أمر إداري</option>
+            <option value="letter">مخاطبة رسمية (كتاب رسمي / إعمام)</option>
+            <option value="memo">مذكرة إدارية</option>
+            <option value="mutalaa">مطالعة إدارية (لاستحصال موافقة صرف أو إجراء)</option>
+          </select>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label for="scenarioSelect">المهمة / الحالة التدريبية</label>
+          <select id="scenarioSelect" onchange="applySelectedScenario()"></select>
+        </div>
+      </div>
+
+      <div class="scenario-banner" id="scenarioBanner"></div>
+
+      <div class="field-group">
+        <label for="docTitleInput">عنوان الوثيقة / الجهة أو الموضوع</label>
+        <input type="text" id="docTitleInput" placeholder="مثال: أمر إداري / كتاب رسمي / مذكرة / مطالعة">
+      </div>
+
+      <div class="field-group">
+        <label for="docBodyInput">متن الوثيقة وصياغتها الكاملة</label>
+        <textarea id="docBodyInput" rows="7" placeholder="اكتب نص الوثيقة هنا مراعياً قواعد الكتيب واللغة العربية الفصحى..."></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" onclick="evaluateDraft()">🔍 تدقيق وتصحيح الوثيقة</button>
+        <button class="btn-accent" onclick="showModelDraft()">💡 عرض نموذج صياغة متوافق مع الكتيب والفصحى</button>
+        <button class="btn-outline" onclick="clearDraft()">مسح النص</button>
+      </div>
+
+      <div id="draftEvaluation" style="margin-top:20px;"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: AUDITOR GAME -->
+  <section id="game" class="section">
+    <div class="card">
+      <h2>🕵️ لعبة المدقق الإداري المحترف</h2>
+      <p style="color:var(--muted); margin-bottom:12px;">مهمتك كمدقق إداري هي فحص الوثائق الرسمية قبل توقيع الوزير أو المدير العام. انقر على <strong>العبارات المظللة باللون الأصفر</strong> واختر التصويب الصحيح حسب قواعد الكتيب!</p>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;" id="levelSelector"></div>
+
+      <div id="gameArea">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 id="levelTitle" style="color:var(--primary);"></h3>
+          <span id="levelCounter" style="font-weight:800; color:var(--accent);"></span>
+        </div>
+
+        <div class="doc-viewer" id="docContent"></div>
+
+        <div id="fixPanel" class="options-modal" style="display:none;">
+          <p id="fixPrompt" style="font-weight:800; margin-bottom:10px; color:var(--primary);"></p>
+          <div id="fixChoices"></div>
+          <p id="fixFeedback" style="margin-top:8px; font-weight:700;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: QUIZ -->
+  <section id="quiz" class="section">
+    <div class="card">
+      <h2>📝 مركز الاختبارات المتنوعة</h2>
+      <p style="color:var(--muted); margin-bottom:16px;">اختر نوع الاختبار المناسب لقياس إتقانك لقواعد إعداد المخاطبات والأوامر الإدارية:</p>
+
+      <div class="quiz-modes">
+        <div class="mode-card active" onclick="startQuizMode('mcq', this)">
+          <div style="font-size:1.6rem;">🎯</div>
+          <strong>اختيار من متعدد</strong>
+          <p style="font-size:0.82rem; color:var(--muted);">أسئلة شاملة في الجوانب الفنية والأوامر</p>
+        </div>
+        <div class="mode-card" onclick="startQuizMode('fix', this)">
+          <div style="font-size:1.6rem;">✍️</div>
+          <strong>صوّب العبارة الإدارية</strong>
+          <p style="font-size:0.82rem; color:var(--muted);">تطبيق عملي على الفصل الثالث</p>
+        </div>
+        <div class="mode-card" onclick="startQuizMode('tf', this)">
+          <div style="font-size:1.6rem;">⚖️</div>
+          <strong>صح أم خطأ</strong>
+          <p style="font-size:0.82rem; color:var(--muted);">اختبر دقة معلوماتك التنظيمية</p>
+        </div>
+        <div class="mode-card" onclick="startQuizMode('order', this)">
+          <div style="font-size:1.6rem;">🧩</div>
+          <strong>رتّب هيكل الكتاب</strong>
+          <p style="font-size:0.82rem; color:var(--muted);">رتّب أجزاء الكتاب الرسمي من الأعلى للأسفل</p>
+        </div>
+      </div>
+
+      <div id="quizContainer" style="border-top:2px solid var(--border); padding-top:18px;"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <div class="footer-box">
+    <div class="footer-contact">
+      <strong class="title">للتواصل :</strong>
+      <div>نُفِّذ البرنامج من قِبل</div>
+      <div><strong>الموظف :</strong> محمد جمال صاحب</div>
+      <div><strong>رقم الموبايل :</strong> <a href="tel:+9647812317227">+9647812317227</a></div>
+    </div>
+    <div class="footer-actions">
+      <button class="btn-download-booklet" onclick="downloadBooklet()">📥 تحميل الكتيب التدريبي</button>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+// State & Progression
+var xp = parseInt(localStorage.getItem('corr_xp') || '0', 10);
+var completedLevels = JSON.parse(localStorage.getItem('corr_levels') || '[]');
+var completedDraftKeys = JSON.parse(localStorage.getItem('corr_drafts') || '[]');
+
+function updateStatsUI() {
+  document.getElementById('xpVal').textContent = xp;
+  document.getElementById('gameProgVal').textContent = completedLevels.length + ' / 4';
+  document.getElementById('draftProgVal').textContent = completedDraftKeys.length;
+
+  var rank = 'كاتب مبتدئ';
+  if (xp >= 400) rank = 'مستشار إداري ولغوي 🏆';
+  else if (xp >= 250) rank = 'مدير عام خبير 🏅';
+  else if (xp >= 140) rank = 'مدير قسم متمرس 🎖️';
+  else if (xp >= 60) rank = 'مدقق إداري معتمد ⭐';
+  document.getElementById('rankVal').textContent = rank;
+}
+
+function addXP(points) {
+  xp += points;
+  localStorage.setItem('corr_xp', String(xp));
+  updateStatsUI();
+}
+
+// Navigation
+function switchMainTab(id, btn) {
+  var sections = document.querySelectorAll('.section');
+  for (var i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  var btns = document.querySelectorAll('.nav-btn');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].classList.remove('active');
+  }
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function switchSubTab(id, btn) {
+  var panels = document.querySelectorAll('.sub-panel');
+  for (var i = 0; i < panels.length; i++) {
+    panels[i].classList.remove('active');
+  }
+  var btns = document.querySelectorAll('.sub-btn');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].classList.remove('active');
+  }
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// Blueprint Inspector Data
+var blueprintDetails = {
+  headerRight: {
+    title: 'الزاوية اليمنى العليا (الترويسة)',
+    text: 'تُكتب معلومات الدائرة في الزاوية اليمنى العليا بالتسلسل: (جمهورية العراق / اسم الوزارة / اسم الدائرة)، وتكون المسافة العمودية بين سطور الترويسة معقولة (نصف سنتيمتر تقريباً فقط).'
+  },
+  logoCenter: {
+    title: 'شعار الوزارة في الوسط',
+    text: 'شعار الوزارة يجب أن يكون في الوسط بحيث يحمل اسم الوزارة، ولا تُكتب أية معلومات تحت الشعار إطلاقاً.'
+  },
+  numLeft: {
+    title: 'رقم وتاريخ الإصدار',
+    text: 'يُكتب رقم وتاريخ الإصدار في الجهة اليسرى من الكتاب (في حال عدم وجود كتاب باللغة الكردية).'
+  },
+  recipient: {
+    title: 'عنوان المرسل إليه',
+    text: 'يُكتب في الجهة اليمنى بشكل واضح ومسوّد (غامق) بمقاس خط (18)، مثل: معالي الوزير المحترم؛ مكتب الوكيل...؛ اسم الدائرة - السيد المدير العام المحترم.'
+  },
+  subject: {
+    title: 'موضوع الكتاب أو الإعمام',
+    text: 'يُحاول توحيد موضوع الكتاب قدر الإمكان ليعبر عن المضمون بدقة. وفي حالة التعميم يُكتب في خانة العنوان: (م/ إعمام).'
+  },
+  bodyText: {
+    title: 'متن الكتاب والتحية والغرض',
+    text: 'حجم الخط المفضل للمتن هو (16). تُترك مسافة بداية كل فقرة بالضغط على (Tab). يُبدأ بالسلام (تحية طيبة...) ويُختم بالغرض (للاطلاع / لاتخاذ اللازم) والتحية الختامية (مع فائق الشكر والتقدير).'
+  },
+  attachments: {
+    title: 'الإشارة إلى المرافقات والملاحق',
+    text: 'تُكتب بين المتن والتوقيع من الجهة اليمنى بصيغة (المرافقات :). وفي المتن يُقال: تجدون مع كتابنا هذا أو نرافق أو نرسل، ويُمنع استخدام عبارة (نرافق طيّاً) لأنها خطأ شائع.'
+  },
+  signature: {
+    title: 'خانة التوقيع',
+    text: 'يُكتب منصب الموقّع واسمه الثلاثي في الجهة السفلى بحجم خط (18) ويشمل التاريخ. وتقع مسؤولية سلامة الكتاب بالكامل على الموقّع.'
+  },
+  copies: {
+    title: 'صور الكتاب (النسخ) وسلسلة المراجع',
+    text: 'تُوضع مسميات أصحاب الصور أسفل الكتاب من الجهة اليمنى بخط غير مسوّد بمقاس (14)، مع مراعاة تأشيرة سلسلة المراجع (مسؤول الشعبة، مدير القسم، رئيس الدائرة) واسم الناسخ بالأسفل.'
+  },
+  paging: {
+    title: 'ترقيم الصفحات',
+    text: 'إذا تكون الكتاب من أكثر من صفحة (مثلاً 3 صفحات) يكون الترقيم: (1-3؛ 2-3؛ 3-3). ويُمنع استخدام كلمة (يتبع) لأنها خطأ شائع.'
+  }
+};
+
+function inspectPart(key, el) {
+  var spots = document.querySelectorAll('.hotspot');
+  for (var i = 0; i < spots.length; i++) {
+    spots[i].classList.remove('selected');
+  }
+  if (el) el.classList.add('selected');
+  var box = document.getElementById('inspectorBox');
+  box.innerHTML = '<h3>' + blueprintDetails[key].title + '</h3><p>' + blueprintDetails[key].text + '</p>';
+}
+
+// Chapter 3 Dictionary Data
+var commonMistakes = [
+  ["على ضوء المذكرة", "في ضوء المذكرة"],
+  ["باشر لدينا", "باشر عمله المذكور"],
+  ["المذكور أعلاه", "المذكور آنفاً"],
+  ["لإشغال وظيفة", "لشغل وظيفة"],
+  ["مسبق", "سابق"],
+  ["تقرر ما يلي", "تقرر ما يأتي"],
+  ["بالنظر لشراء", "بالنظر إلى شراء"],
+  ["لذا فإن", "لذا إن"],
+  ["بالنظر لطلب فلان لمنحه إجازة", "بالنظر إلى طلب فلان منحه إجازة"],
+  ["المشغولة من قبل", "التي يشغلها"],
+  ["يرجى تزويدنا (لمخاطبة الأدنى)", "نرجو تزويدنا (نرجو فعل أمر لمخاطبة الأدنى)"],
+  ["يعمل خارج اختصاصه", "يعمل في غير اختصاصه"],
+  ["متخرج من الكلية", "متخرج في الكلية"],
+  ["المقدم من قبل السيد / نرسل لكم صكاً بمبلغ", "الذي قدمه السيد / نرسل إليكم صكاً متضمناً مبلغ"],
+  ["المحال بعهدتها", "المحال إليها"],
+  ["كتابكم المرقم", "إشارة إلى كتابكم"],
+  ["اعتباراً من...", "ابتداءً من..."],
+  ["نعيد لكم طيّاً", "نعيد إليك مع كتابنا هذا"],
+  ["المصادق عليه", "المؤيد عليه (لأن صادق تعني اتخذه صديقاً)"],
+  ["راجين المصادقة", "يرجى تأييده"],
+  ["استلمنا رسالتكم أو كتابكم", "تسلمنا رسالتكم أو كتابكم"],
+  ["تم مفاتحة / تم إعارة خدمات", "تمت مفاتحة / تمت إعارة خدمات"],
+  ["رفع إلى الدرجة الأعلى", "رفع إلى الدرجة العليا"],
+  ["الست", "الآنسة / السيدة"],
+  ["إلى كافة الهيئات والدوائر", "إلى الهيئات والدوائر التابعة للوزارة كافة"],
+  ["مع كافة الأوليات", "مع الأوليات كافة"],
+  ["تقرر منح السيدين المدرجة أسماؤهم", "تقرر منح السيدين المدرج اسماهما"],
+  ["تقرر منح الذوات المذكورة أسمائهم", "تقرر منح السادة المذكورة أسماؤهم (السادة للذكور والإناث)"],
+  ["جواباً على كتابكم", "جواباً عن كتابكم"],
+  ["فلانة عضو", "فلانة عضوة"],
+  ["أحيل إلى التقاعد", "أحيل على التقاعد"],
+  ["فلان ذو كفاءة في العمل", "فلان ذو كفاية في العمل (الكفاية: القدرة، الكفاءة: المماثلة)"],
+  ["المشاريع الغير منجزة", "المشاريع غير المنجزة"],
+  ["تنطبق عليه الفقرتان سوية", "تنطبق عليه الفقرتان معاً"],
+  ["على الأقل", "في الأقل"],
+  ["عملاً بما ورد بكتاب", "عملاً بما جاء بكتاب"],
+  ["خرج على القانون", "خرج عن القانون"],
+  ["كتاب هام", "كتاب مهم"],
+  ["بالإشارة إلى كتابكم بالعدد", "إشارة إلى كتابكم ذي العدد أو ذي الرقم"],
+  ["إيصال المعلومات إلى الجهات العليا", "إبلاغ المعلومات إلى الجهات العليا"],
+  ["بدون مبرر", "بلا مسوغ"],
+  ["نشيركم لكتابنا", "نشيركم إلى كتابنا"],
+  ["إشارة لكتابكم", "إشارة إلى كتابكم"],
+  ["الفترة", "المدة"],
+  ["أعتذر عن التقصير", "أعتذر من التقصير"],
+  ["إلحاقاً لكتابنا ذي العدد", "لاحقاً بكتابنا ذي العدد"],
+  ["غادر العراق ممثلي اللجنة", "غادر العراق ممثلا اللجنة"],
+  ["أعتذر عن الحضور", "أعتذر عن عدم الحضور"],
+  ["إعادة النظر بكتابكم", "إعادة النظر في كتابكم"],
+  ["بالنظر لحاجتنا إلى", "نظراً إلى حاجتنا إلى"],
+  ["عمالنا حريصين على الإنتاج", "عمالنا حريصون على الإنتاج"],
+  ["بأن علينا واجب", "إن علينا واجب"],
+  ["المشمولين بالفقرة (س) يراجعون", "المشمولون بالفقرة (س) يراجعون"],
+  ["صدر الأمرين الوزاريين", "صدر الأمران الوزاريان"],
+  ["ساهمت", "أسهمت"],
+  ["السن القانوني", "السن القانونية (لأن السن مؤنثة)"],
+  ["إنشاء نادي في محافظة بغداد", "إنشاء نادٍ في محافظة بغداد"],
+  ["راجين بيان رأيكم", "نرجو بيان رأيكم"],
+  ["المدرجة أسمائهم", "المدرجة أو المبينة أسماؤهم"],
+  ["يجب ملأ الاستمارة", "يجب ملء الاستمارة"],
+  ["تسائل", "تساءل"],
+  ["الموضوع آنف الذكر", "الموضوع المذكور آنفاً"],
+  ["إلفات نظر", "لفت نظر"],
+  ["تعميم", "إعمام"],
+  ["نرفق لكم صورة كتابنا", "نرافق لكم صورة كتابنا"],
+  ["خاصة", "لا سيما"],
+  ["أمعن النظر", "أمعن في النظر"],
+  ["يرئس", "يرأس"],
+  ["الصادر من دائرتكم", "الصادر عن دائرتكم"],
+  ["المناطة إليهم", "المنوطة بهم"],
+  ["العديد من الكتب", "عدة كتب"],
+  ["تواجد", "وجود"],
+  ["بدأ بعمله", "بدأ عمله"],
+  ["في نفس الوقت", "في الوقت نفسه"],
+  ["مستعجل", "عاجل"],
+  ["لم يأتي", "لم يأتِ"],
+  ["أنجز كل الواجب", "أنجز الواجب كله"],
+  ["الموما إليه", "المومأ إليه"]
+];
+
+function renderDictionary(list) {
+  var tbody = document.getElementById('dictBody');
+  var rows = '';
+  for (var i = 0; i < list.length; i++) {
+    rows += '<tr><td class="wrong-txt">' + list[i][0] + '</td><td class="right-txt">' + list[i][1] + '</td></tr>';
+  }
+  tbody.innerHTML = rows;
+}
+
+function filterDictionary() {
+  var q = document.getElementById('dictSearch').value.trim();
+  var filtered = commonMistakes.filter(function(item) {
+    return item[0].indexOf(q) !== -1 || item[1].indexOf(q) !== -1;
+  });
+  renderDictionary(filtered);
+}
+
+// =========================================================================
+// DOCUMENT CREATION STUDIO (ORDER / LETTER / MEMO / MUTALAA)
+// =========================================================================
+var draftScenarios = {
+  order: [
+    {
+      id: "order_committee",
+      title: "تشكيل لجنة تحقيقية ومنح مكافأة لموظفين",
+      brief: "اكتب أمراً إدارياً لتشكيل لجنة تحقيقية ومنح مكافأة مالية للموظفين المذكورين بناءً على توصيات سابقة. احذر من التحية الافتتاحية أو الختامية، واستخدم صيغة استهلال صحيحة وضمير الغائب (لهم / إليهم)، وتجنب عبارة (استناداً إلى الصلاحيات المخولة لنا).",
+      defaultTitle: "أمر إداري",
+      modelTitle: "أمر إداري",
+      modelBody: "بناءً على توصيات اللجنة التحقيقية المؤلفة بالأمر الإداري المرقم (112) في 2026/10/15، وعملاً بالصلاحيات المخولة لنا بموجب الأمر الوزاري المرقم (45) في 2026/8/1، تقرر منح السادة المذكورة أسماؤهم مكافأة مالية بعد تدقيقها من المدققين الماليين، وتشكيل لجنة تحقيقية لبيان ملابسات الموضوع، وتقرر إشعارهم بذلك."
+    },
+    {
+      id: "order_amend",
+      title: "تصحيح أمر إداري سابق وتعيين موظف",
+      brief: "اكتب أمراً إدارياً لتصحيح أمر إداري سابق وتعيين موظف لشغل وظيفة بعد بلوغه السن القانونية، مع الالتزام بصيغة (لاحقاً للأمر الإداري المرقم...) وصياغة فصيحة سليمة.",
+      defaultTitle: "أمر إداري",
+      modelTitle: "أمر إداري",
+      modelBody: "لاحقاً للأمر الإداري المرقم (74) في 2026/9/10، وعملاً بالصلاحيات المخولة لنا بموجب الأمر الإداري المرقم (19) في 2026/5/1، تقرر تصحيح اسم الموظف وتعيينه لشغل وظيفة باحث إداري، وتقرر منحه الدرجة المستحقة ابتداءً من تاريخ المباشرة."
+    }
+  ],
+  letter: [
+    {
+      id: "letter_reply",
+      title: "الإجابة على كتاب رسمي وإرسال مرفقات",
+      brief: "اكتب مخاطبة رسمية (كتاباً رسمياً) للإجابة على كتاب وارد في موضوع واحد، مع الإشارة إلى رقم الكتاب وتاريخه، وتضمين المرافقات بصيغة صحيحة دون استخدام (نرافق طيّاً) أو (يتبع).",
+      defaultTitle: "إلى / قسم الشؤون الإدارية المحترم — م / نقل خدمات",
+      modelTitle: "إلى / قسم الشؤون الإدارية المحترم — م / نقل خدمات",
+      modelBody: "تحية طيبة...\nإشارة إلى كتابكم ذي العدد (309) في 2026/11/20، نود إعلامكم بموافقتنا على نقل خدمات الموظف المومأ إليه وفق الضوابط والتعليمات، وتجدون مع كتابنا هذا أوليات المعاملة كاملة. نرجو التفضل بالاطلاع واتخاذ ما يلزم.\nمع فائق الشكر والتقدير."
+    },
+    {
+      id: "letter_circular",
+      title: "إعمام إلى الدوائر التابعة للوزارة",
+      brief: "اكتب مخاطبة رسمية بصيغة إعمام (م / إعمام) موجهة إلى الدوائر التابعة كافة في ضوء تعليمات العمل، بأسلوب إداري رصين وفصيح.",
+      defaultTitle: "م / إعمام",
+      modelTitle: "م / إعمام",
+      modelBody: "إلى الدوائر التابعة للوزارة كافة، في ضوء التعليمات الإدارية المعتمدة، نؤكد ضرورة الالتزام بدقة المراسلات وإنجاز المعاملات ضمن المدد المحددة، وابتداءً من تاريخ هذا الإعمام يُعمل بما ورد فيه. نرجو المتابعة وإعلامنا بما يقتضي."
+    }
+  ],
+  memo: [
+    {
+      id: "memo_request",
+      title: "مذكرة داخلية موجزة لاستحصال موافقة",
+      brief: "اكتب مذكرة إدارية قصيرة وموجزة تتناول موضوعاً واحداً فقط لإعلام الإدارة أو طلب موافقة على معالجة مشكلة داخل القسم بلغة فصيحة واضحة.",
+      defaultTitle: "مذكرة داخلية / إلى السيد مدير القسم المحترم — الموضوع: تحديث سجل الصادر والوارد",
+      modelTitle: "مذكرة داخلية / إلى السيد مدير القسم المحترم — الموضوع: تحديث سجل الصادر والوارد",
+      modelBody: "في ضوء متابعة أعمال الشعبة، نعرض عليكم مقترح تحديث سجل الصادر والوارد لتلافي أي تأخير في إنجاز المعاملات، وذلك في مدة أقصاها أسبوع واحد. نرجو التفضل بالموافقة على ما ورد آنفاً.\nمع التقدير."
+    }
+  ],
+  mutalaa: [
+    {
+      id: "mutalaa_finance",
+      title: "مطالعة إدارية لاستحصال موافقة صرف مكافأة أو شراء",
+      brief: "اكتب مطالعة إدارية مرفوعة إلى المسؤول المخول لاستحصال الموافقة والتهميش على صرف مكافأة أو شراء مستلزمات، مع الإشارة إلى التدقيق المالي وصياغة الطلب بلغة فصيحة خالية من الأخطاء الشائعة (تذكر أن الصرف الفعلي بعد التهميش يحتاج إلى أمر من المخول).",
+      defaultTitle: "مطالعة / إلى السيد المدير العام المحترم — الموضوع: صرف مكافأة لجنة الجرد",
+      modelTitle: "مطالعة / إلى السيد المدير العام المحترم — الموضوع: صرف مكافأة لجنة الجرد",
+      modelBody: "تحية طيبة...\nفي ضوء إنجاز لجنة الجرد السنوي مهامها المنوطة بها في الوقت نفسه المحدد، وبالنظر إلى الجهد الاستثنائي المبذول من أعضائها، نقترح التفضل بالموافقة على منحهم مكافأة مالية وفق الضوابط المالية النافذة، على أن يُصدر أمر إداري بالصرف بعد تدقيقها من المدققين الماليين.\nللتفضل بالاطلاع والتوجيه... مع فائق التقدير."
+    }
+  ]
+};
+
+function loadDraftScenario() {
+  var type = document.getElementById('docTypeSelect').value;
+  var sel = document.getElementById('scenarioSelect');
+  var list = draftScenarios[type];
+  var opts = '';
+  for (var i = 0; i < list.length; i++) {
+    opts += '<option value="' + i + '">' + list[i].title + '</option>';
+  }
+  sel.innerHTML = opts;
+  applySelectedScenario();
+}
+
+function getCurrentScenario() {
+  var type = document.getElementById('docTypeSelect').value;
+  var idx = parseInt(document.getElementById('scenarioSelect').value || '0', 10);
+  return draftScenarios[type][idx];
+}
+
+function applySelectedScenario() {
+  var sc = getCurrentScenario();
+  document.getElementById('scenarioBanner').innerHTML =
+    '<strong>📌 المهمة المطلوبة: ' + sc.title + '</strong>' +
+    '<p style="margin-top:6px; font-size:0.93rem;">' + sc.brief + '</p>';
+  document.getElementById('docTitleInput').value = sc.defaultTitle;
+  document.getElementById('docBodyInput').value = '';
+  document.getElementById('draftEvaluation').innerHTML = '';
+}
+
+function clearDraft() {
+  document.getElementById('docBodyInput').value = '';
+  document.getElementById('draftEvaluation').innerHTML = '';
+}
+
+function showModelDraft() {
+  var sc = getCurrentScenario();
+  document.getElementById('docTitleInput').value = sc.modelTitle;
+  document.getElementById('docBodyInput').value = sc.modelBody;
+}
+
+function stripDiacritics(str) {
+  return str.replace(/[\u064B-\u065F\u0670]/g, '');
+}
+
+function evaluateDraft() {
+  var type = document.getElementById('docTypeSelect').value;
+  var sc = getCurrentScenario();
+  var titleVal = document.getElementById('docTitleInput').value.trim();
+  var bodyVal = document.getElementById('docBodyInput').value.trim();
+  var fullText = stripDiacritics((titleVal + ' ' + bodyVal).trim());
+
+  if (!bodyVal) {
+    document.getElementById('draftEvaluation').innerHTML =
+      '<div class="review-item fusha-err">⚠️ يرجى كتابة نص الوثيقة أولاً قبل الضغط على زر التدقيق.</div>';
+    return;
+  }
+
+  var bookFindings = [];
+  var fushaFindings = [];
+  var score = 100;
+
+  // 1. BOOK RULES CHECKS
+  if (type === 'order') {
+    if (/تحية\s*طيبة|تحية\s*وتقدير|يهديكم\s*مكتبنا|مع\s*فائق\s*الشكر|تفضلوا\s*بقبول/.test(fullText)) {
+      bookFindings.push({
+        kind: 'book-err',
+        msg: 'قاعدة الكتيب (الفصل الثاني): الأوامر الإدارية لا تتضمن تحية افتتاحية أو ختامية إطلاقاً.'
+      });
+      score -= 18;
+    } else {
+      bookFindings.push({
+        kind: 'ok',
+        msg: 'متوافق مع الكتيب: خلو الأمر الإداري من التحية الافتتاحية والختامية.'
+      });
+    }
+
+    if (/استنادا\s*(الى|إلى)\s*الصلاحيات\s*المخولة\s*لنا/.test(fullText)) {
+      bookFindings.push({
+        kind: 'book-err',
+        msg: 'قاعدة الكتيب (الفصل الثاني): يُمنع استخدام (استناداً إلى الصلاحيات المخولة لنا)؛ الصواب: (عملاً بالصلاحيات المخولة لنا بموجب الأمر...).'
+      });
+      score -= 15;
+    }
+
+    if (/لاحقا\s*لامرنا|لاحقا\s*لأمرنا|الحاقا\s*(بامرنا|بأمرنا|لامرنا|لأمرنا)/.test(fullText)) {
+      bookFindings.push({
+        kind: 'book-err',
+        msg: 'قاعدة الكتيب (الفصل الثاني): عند تصحيح أمر سابق يُستهل بعبارة (لاحقاً للأمر الإداري المرقم...) ولا يُقال (لاحقاً لأمرنا).'
+      });
+      score -= 15;
+    }
+
+    if (/(^|\s)(لك|اليك|إليك|لكم)(\s|[،.؛!]|$)/.test(fullText)) {
+      bookFindings.push({
+        kind: 'book-err',
+        msg: 'قاعدة الكتيب (الفصل الثاني): يُمنع استخدام ضمير المخاطب (لك/إليك/لكم) في الأوامر الإدارية، ويُستخدم ضمير الغائب (له/إليه/لهم).'
+      });
+      score -= 12;
+    }
+
+    if (/(استنادا|تنفيذا|عملا|بناء\s*(على|الى|إلى)|لاحقا)/.test(fullText)) {
+      bookFindings.push({
+        kind: 'ok',
+        msg: 'متوافق مع الكتيب: استخدام صيغة استهلال مناسبة للأمر الإداري.'
+      });
+    } else {
+      bookFindings.push({
+        kind: 'book-err',
+        msg: 'قاعدة الكتيب (الفصل الثاني): يُستهل الأمر الإداري بعبارات مثل (استناداً / تنفيذاً / عملاً / بناءً على / لاحقاً) بحسب مستنده.'
+      });
+      score -= 12;
+    }
+  } else {
+    if (/نرافق\s*طيا|نرفق\s*(لكم\s*)?طيا|طيا\s*تجدون/.test(fullText)) {
+      bookFindings.push({
+        kind: 'book-err',
+        msg: 'قاعدة الكتيب (الفصل الأول والثالث): يُمنع استخدام عبارة (نرافق طيّاً)؛ الصواب: (تجدون مع كتابنا هذا) أو (نرافق) أو (نرسل).'
+      });
+      score -= 15;
+    }
+    if (/(^|\s)يتبع(\s|[.…،]|$)/.test(fullText)) {
+      bookFindings.push({
+        kind: 'book-err',
+        msg: 'قاعدة الكتيب (الفصل الأول): يُمنع استخدام عبارة (يتبع)؛ ويُعتمد الترقيم الرقمي للصفحات (مثل: 1-3؛ 2-3).'
+      });
+      score -= 12;
+    }
+    if (type === 'memo') {
+      if (bodyVal.length > 750) {
+        bookFindings.push({
+          kind: 'book-err',
+          msg: 'قاعدة الكتيب (الفصل الأول): تتميز المذكرة بالإيجاز الشديد وتناول موضوع واحد فقط دون إطالة.'
+        });
+        score -= 10;
+      } else {
+        bookFindings.push({
+          kind: 'ok',
+          msg: 'متوافق مع الكتيب: الحفاظ على إيجاز المذكرة ووضوح غرضها.'
+        });
+      }
+    }
+    if (type === 'mutalaa') {
+      if (/امر|أمر|صرف|مكافاة|مكافأة|موافق/.test(fullText)) {
+        bookFindings.push({
+          kind: 'ok',
+          msg: 'متوافق مع الكتيب (الفصل الثاني): المطالعة تُقدَّم لاستحصال التهميش والموافقة، على أن يعقبها صدور أمر من المخول بالصرف.'
+        });
+      }
+    }
+  }
+
+  // Chapter 3 Dictionary Traps
+  var dictChecks = [
+    { re: /على\s*ضوء/, err: 'على ضوء', fix: 'في ضوء' },
+    { re: /باشر\s*لدينا/, err: 'باشر لدينا', fix: 'باشر عمله المذكور' },
+    { re: /المذكور\s*اعلاه/, err: 'المذكور أعلاه', fix: 'المذكور آنفاً' },
+    { re: /لاشغال\s*وظيفة/, err: 'لإشغال وظيفة', fix: 'لشغل وظيفة' },
+    { re: /تقرر\s*ما\s*يلي/, err: 'تقرر ما يلي', fix: 'تقرر ما يأتي' },
+    { re: /يرجى\s*تزويدنا/, err: 'يرجى تزويدنا', fix: 'نرجو تزويدنا (لمخاطبة الأدنى)' },
+    { re: /متخرج\s*من\s*الكلية/, err: 'متخرج من الكلية', fix: 'متخرج في الكلية' },
+    { re: /المصادق\s*علي(ه|ها)/, err: 'المصادق عليه', fix: 'المؤيد عليه' },
+    { re: /استلمنا/, err: 'استلمنا', fix: 'تسلمنا' },
+    { re: /الذوات\s*المذكورة/, err: 'الذوات المذكورة', fix: 'السادة المذكورة' },
+    { re: /جوابا\s*على/, err: 'جواباً على', fix: 'جواباً عن' },
+    { re: /احيل\s*(الى|إلى)\s*التقاعد/, err: 'أحيل إلى التقاعد', fix: 'أحيل على التقاعد' },
+    { re: /كفاءة\s*في\s*العمل/, err: 'كفاءة في العمل', fix: 'كفاية في العمل' },
+    { re: /الغير\s*(منجزة|منجزه|مكتملة)/, err: 'الغير منجزة', fix: 'غير المنجزة' },
+    { re: /على\s*الاقل/, err: 'على الأقل', fix: 'في الأقل' },
+    { re: /تعميم/, err: 'تعميم (كمصطلح إداري)', fix: 'إعمام' },
+    { re: /نرفق\s*لكم\s*صورة/, err: 'نرفق لكم صورة', fix: 'نرافق لكم صورة' },
+    { re: /السن\s*القانوني(\s|$|[،.])/, err: 'السن القانوني', fix: 'السن القانونية' },
+    { re: /في\s*نفس\s*الوقت/, err: 'في نفس الوقت', fix: 'في الوقت نفسه' },
+    { re: /المناطة\s*(اليهم|إليهم)/, err: 'المناطة إليهم', fix: 'المنوطة بهم' },
+    { re: /بالنظر\s*لشراء/, err: 'بالنظر لشراء', fix: 'بالنظر إلى شراء' }
+  ];
+
+  for (var d = 0; d < dictChecks.length; d++) {
+    if (dictChecks[d].re.test(fullText)) {
+      bookFindings.push({
+        kind: 'book-err',
+        msg: 'صياغة مخالفة للكتيب (' + dictChecks[d].err + '): الصواب في الكتيب هو (' + dictChecks[d].fix + ').'
+      });
+      score -= 10;
+    }
+  }
+
+  if (bookFindings.length === 0) {
+    bookFindings.push({
+      kind: 'ok',
+      msg: 'متوافق مع الكتيب: لم تُرصد أي صياغات مخالفة لما ورد في فصول الكتيب.'
+    });
+  }
+
+  // 2. EXTERNAL FUSHA GRAMMAR & ORTHOGRAPHY CHECKS
+  if (/(^|\s)(اعتماد|اعلان|احالة|اشارة|اصدار|انجاز|اجراء|اعداد|افادة|امكان)(\s|[،.؛!]|$)/.test(fullText)) {
+    fushaFindings.push({
+      kind: 'fusha-err',
+      msg: 'تصحيح فصيح (همزة القطع): المصدر الرباعي همزته همزة قطع دائماً؛ تُكتب (إعتماد، إعلان، إحالة، إشارة، إصدار، إنجاز، إجراء، إعداد، إفادة، إمكان) بهمزة تحت الألف.'
+    });
+    score -= 8;
+  }
+
+  if (/(^|\s)(اعطى|اعطينا|اعطاهم|انهى|انهينا|اجرى|اجرينا|استدعى|تعدى)(\s|[،.؛!]|$)/.test(fullText)) {
+    fushaFindings.push({
+      kind: 'fusha-err',
+      msg: 'تصحيح فصيح (الألف المقصورة): الأفعال المنتهية بألف لينة غير مسبوقة بياء تُكتب بألف مقصورة (ى) مثل: أعطى، أنهى، أجرى، استدعى، تعدّى.'
+    });
+    score -= 8;
+  }
+
+  if (/مسؤل|تسائل|ملء\s*الاستماره|ملا\s*الاستمارة|الموما|الموضوع\s*المذكور\s*انفا/.test(fullText)) {
+    fushaFindings.push({
+      kind: 'fusha-err',
+      msg: 'تصحيح فصيح (رسم الهمزة والألف): راجع رسم الهمزة والألف الفصيحة (مثل: آنفاً، ملء، تساءل، المومأ إليه).'
+    });
+    score -= 8;
+  }
+
+  if (/(^|\s)(الي|علي|متي|حتي)(\s|[،.؛!]|$)/.test(fullText)) {
+    fushaFindings.push({
+      kind: 'fusha-err',
+      msg: 'تصحيح فصيح (الحروف والأدوات): الحروف (إلى، على، متى، حتى) تُكتب في الفصحى بالألف المقصورة (ى) لا بالياء.'
+    });
+    score -= 8;
+  }
+
+  if (/(الاداره|الادارة\s*العامه|المعامله|الموافقه|اللجنه|الشعبه|الدائره|الوثيقه|المذكره|الامانه|المكافاه)(\s|[،.؛!]|$)/.test(fullText)) {
+    fushaFindings.push({
+      kind: 'fusha-err',
+      msg: 'تصحيح فصيح (التاء المربوطة): الأسماء المؤنثة المختومة بتاء تأنيث تُكتب بتاء مربوطة (ة) مثل: الإدارة، المعاملة، الموافقة، اللجنة، الشعبة، الدائرة، الوثيقة، المذكرة، المكافأة.'
+    });
+    score -= 7;
+  }
+
+  if (/(ابو|اخو|ذو)\s+(سعيد|محمد|علي|احمد|أحمد|الفضل|العلم|الخبرة|الكفاية)/.test(fullText)) {
+    fushaFindings.push({
+      kind: 'fusha-err',
+      msg: 'تصحيح فصيح (إعراب الأسماء الخمسة): تُرفع الأسماء الخمسة بالواو (أبو، أخو، ذو)، وتُنصب بالألف (أبا، أخا، ذا)، وتُجر بالياء (أبي، أخي، ذي) بحسب موقعها الإعرابي.'
+    });
+    score -= 8;
+  }
+
+  if (/بنفس\s*الوقت|بنفس\s*الشكل|بنفس\s*الطريقة/.test(fullText)) {
+    fushaFindings.push({
+      kind: 'fusha-err',
+      msg: 'تصحيح فصيح: الفصيح هو (في الوقت نفسه / على النحو ذاته / بالطريقة نفسها) بدلاً من إدخال الباء على (نفس).'
+    });
+    score -= 7;
+  }
+
+  if (/عشان|عندي|بدنا|راح\s+نعمل|ما\s+في/.test(fullText)) {
+    fushaFindings.push({
+      kind: 'fusha-err',
+      msg: 'تصحيح فصيح: تم رصد تعبيرات عامية؛ يجب صياغة الوثيقة كاملة باللغة العربية الفصحى السليمة.'
+    });
+    score -= 10;
+  }
+
+  if (fushaFindings.length === 0) {
+    fushaFindings.push({
+      kind: 'ok',
+      msg: 'سلامة اللغة العربية الفصحى: لم تُرصد مخالفات إملائية أو نحوية خارجية شائعة في نصك؛ الصياغة فصيحة ومنضبطة.'
+    });
+  }
+
+  score = Math.max(0, Math.min(100, score));
+
+  var draftKey = type + '_' + sc.id;
+  if (score >= 75 && completedDraftKeys.indexOf(draftKey) === -1) {
+    completedDraftKeys.push(draftKey);
+    localStorage.setItem('corr_drafts', JSON.stringify(completedDraftKeys));
+    addXP(25);
+  } else if (score >= 50) {
+    addXP(10);
+  }
+
+  var bookHtml = '';
+  for (var b = 0; b < bookFindings.length; b++) {
+    bookHtml += '<div class="review-item ' + bookFindings[b].kind + '">' +
+      (bookFindings[b].kind === 'ok' ? '✅ ' : '❌ ') + bookFindings[b].msg + '</div>';
+  }
+
+  var fushaHtml = '';
+  for (var f = 0; f < fushaFindings.length; f++) {
+    fushaHtml += '<div class="review-item ' + fushaFindings[f].kind + '">' +
+      (fushaFindings[f].kind === 'ok' ? '✅ ' : '✒️ ') + fushaFindings[f].msg + '</div>';
+  }
+
+  document.getElementById('draftEvaluation').innerHTML =
+    '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">' +
+      '<h3 style="color:var(--primary);">📊 تقرير التصحيح المزدوج (الكتيب + الفصحى)</h3>' +
+      '<span class="score-pill">درجة الإتقان: ' + score + '%</span>' +
+    '</div>' +
+    '<h4 style="color:var(--primary); margin-bottom:8px;">أولاً: التدقيق وفق ضوابط الكتيب</h4>' + bookHtml +
+    '<h4 style="color:var(--warn); margin:16px 0 8px;">ثانياً: التصحيح اللغوي الخارجي وفق اللغة العربية الفصحى</h4>' + fushaHtml;
+}
+
+// =========================================================================
+// AUDITOR GAME LEVELS
+// =========================================================================
+var gameLevels = [
+  {
+    title: "المرحلة ١: كتاب رسمي موجه إلى دائرة حكومية",
+    html: '<p><strong>إلى / مديرية التخطيط المحترمون (مقاس ١٤)</strong></p>' +
+      '<p>تحية طيبة...</p>' +
+      '<p><span class="err-token" data-idx="0">بالإشارة إلى كتابكم بالعدد</span> ٥٤٢ في ٢٠٢٦/١٠/١٢، نود إعلامكم بأنه قد <span class="err-token" data-idx="1">استلمنا</span> أوليات <span class="err-token" data-idx="2">المشاريع الغير منجزة</span>، و<span class="err-token" data-idx="3">نعيد لكم طيّاً</span> النسخة <span class="err-token" data-idx="4">المصادق عليها</span> من قبل اللجنة.</p>' +
+      '<p style="text-align:left; color:var(--muted);">[ أسفل الصفحة: <strong>يتبع...</strong> ]</p>',
+    errors: [
+      {
+        wrong: "بالإشارة إلى كتابكم بالعدد",
+        options: ["إشارة إلى كتابكم ذي العدد", "كتابكم المرقم بالعدد", "عطفاً على كتابكم بالعدد"],
+        correct: 0,
+        note: "الصواب: إشارة إلى كتابكم ذي العدد (أو ذي الرقم)."
+      },
+      {
+        wrong: "استلمنا",
+        options: ["استلمنا رسمياً", "تسلمنا", "تم استلام"],
+        correct: 1,
+        note: "الصواب: تسلمنا رسالتكم أو كتابكم."
+      },
+      {
+        wrong: "المشاريع الغير منجزة",
+        options: ["المشاريع غير المنجزة", "المشاريع الغير منجزه", "المشاريع التي غير منجزة"],
+        correct: 0,
+        note: "كلمة (غير) لا يدخل عليها التعريف (الـ)، الصواب: غير المنجزة."
+      },
+      {
+        wrong: "نعيد لكم طيّاً",
+        options: ["نرفق طيّاً", "نعيد إليك مع كتابنا هذا", "نرسل لكم طي كتابنا"],
+        correct: 1,
+        note: "يمنع استخدام كلمة (طيّاً) في المراسلات الرسمية."
+      },
+      {
+        wrong: "المصادق عليها",
+        options: ["المؤيدة", "المصادقة عليها", "المؤيد عليها"],
+        correct: 2,
+        note: "الصواب: المؤيد عليه، لأن (صادق) تعني اتخذه صديقاً."
+      }
+    ]
+  },
+  {
+    title: "المرحلة ٢: تدقيق أمر إداري (تشكيل لجنة ومنح مكافأة)",
+    html: '<p style="text-align:center;"><strong>أمر إداري</strong></p>' +
+      '<p><span class="err-token" data-idx="0">تحية طيبة وبعد...</span></p>' +
+      '<p><span class="err-token" data-idx="1">استناداً إلى الصلاحيات المخولة لنا</span> و<span class="err-token" data-idx="2">لاحقاً لأمرنا</span> المرقم ٨٨ في ٢٠٢٦/٩/١، تقرر منح <span class="err-token" data-idx="3">الذوات المذكورة أسمائهم</span> مكافأة مالية تقديراً لجهودهم، ونتمنى <span class="err-token" data-idx="4">لكم</span> دوام الموفقية.</p>',
+    errors: [
+      {
+        wrong: "تحية طيبة وبعد...",
+        options: ["حذف التحية الافتتاحية تماماً", "يهديكم مكتبنا أطيب تحياته", "تحية وتقدير..."],
+        correct: 0,
+        note: "الأوامر الإدارية لا تتضمن تحية افتتاحية أو ختامية إطلاقاً."
+      },
+      {
+        wrong: "استناداً إلى الصلاحيات المخولة لنا",
+        options: ["إشارة إلى الصلاحيات المخولة لنا", "عملاً بالصلاحيات المخولة لنا بموجب الأمر...", "بناءً على الصلاحيات"],
+        correct: 1,
+        note: "يجب تجنب (استناداً إلى الصلاحيات...) واستبدالها بـ (عملاً بالصلاحيات المخولة لنا بموجب الأمر...)."
+      },
+      {
+        wrong: "لاحقاً لأمرنا",
+        options: ["إلحاقاً بأمرنا", "لاحقاً للأمر الإداري المرقم", "عطفاً على أمرنا"],
+        correct: 1,
+        note: "عند تصحيح أمر إداري سابق يُستهل بعبارة: (لاحقاً للأمر الإداري المرقم) ولا يجوز قول (لاحقاً لأمرنا)."
+      },
+      {
+        wrong: "الذوات المذكورة أسمائهم",
+        options: ["السادة المذكورة أسماؤهم", "الذوات المدرجة أسمائهم", "السادة المذكورة أسمائهم"],
+        correct: 0,
+        note: "الصواب: السادة المذكورة أسماؤهم (السادة تشمل الذكور والإناث، والهمزة على الواو)."
+      },
+      {
+        wrong: "لكم",
+        options: ["إليكم", "لحضراتكم", "لهم"],
+        correct: 2,
+        note: "يمنع استخدام ضمير المخاطب (لكم) في الأوامر الإدارية، ويُستخدم ضمير الغائب (لهم / إليهم)."
+      }
+    ]
+  },
+  {
+    title: "المرحلة ٣: كتاب ترشيح وتكليف وظيفي",
+    html: '<p>نرشح السيدة (سارة محمد) <span class="err-token" data-idx="0">المتخرجة من الكلية</span> الإدارية و<span class="err-token" data-idx="1">ذات الكفاءة في العمل</span>، <span class="err-token" data-idx="2">لإشغال وظيفة</span> مدير شعبة، علماً أنها لم تبلغ <span class="err-token" data-idx="3">السن القانوني</span> بعد، وقد <span class="err-token" data-idx="4">ساهمت</span> في إنجاز مهام القسم.</p>',
+    errors: [
+      {
+        wrong: "المتخرجة من الكلية",
+        options: ["المتخرجة في الكلية", "المتخرجة عن الكلية", "الخريجة من الكلية"],
+        correct: 0,
+        note: "الصواب اللغوي: متخرج في الكلية."
+      },
+      {
+        wrong: "ذات الكفاءة في العمل",
+        options: ["ذات الكفاية في العمل", "ذات الكفاءة العالية", "ذات الكفائة في العمل"],
+        correct: 0,
+        note: "الكفاية هي الطاقة والقدرة الحسنة على العمل، أما الكفاءة فهي المماثلة والمساواة."
+      },
+      {
+        wrong: "لإشغال وظيفة",
+        options: ["لشغل وظيفة", "لإشغال منصب", "على إشغال وظيفة"],
+        correct: 0,
+        note: "الصواب: لشغل وظيفة."
+      },
+      {
+        wrong: "السن القانوني",
+        options: ["السن القانونية", "العمر القانوني", "السن القانوني المحدد"],
+        correct: 0,
+        note: "كلمة (السن) مؤنثة، لذا الصواب: السن القانونية."
+      },
+      {
+        wrong: "ساهمت",
+        options: ["أسهمت", "قد ساهمت", "ساهمت بفعالية"],
+        correct: 0,
+        note: "الصواب: أسهمت (من الإسهام في العمل)."
+      }
+    ]
+  },
+  {
+    title: "المرحلة ٤: إعمام ومخاطبة إدارية عليا",
+    html: '<p style="text-align:center;"><strong>م / <span class="err-token" data-idx="0">تعميم</span></strong></p>' +
+      '<p>إلى <span class="err-token" data-idx="1">كافة الدوائر التابعة للوزارة</span>، <span class="err-token" data-idx="2">على ضوء</span> توجيهات الوزارة، <span class="err-token" data-idx="3">يرجى تزويدنا</span> بأسماء الموظفين الذين <span class="err-token" data-idx="4">باشروا لدينا</span> خلال هذا الشهر.</p>',
+    errors: [
+      {
+        wrong: "تعميم",
+        options: ["إعمام", "تعميم إداري", "تعميم هام"],
+        correct: 0,
+        note: "المصطلح الرسمي المعتمد في الكتيب هو (إعمام) وتُكتب (م/ إعمام)."
+      },
+      {
+        wrong: "كافة الدوائر التابعة للوزارة",
+        options: ["الدوائر التابعة للوزارة كافة", "كافة الدوائر الحكومية", "جميع كافة الدوائر"],
+        correct: 0,
+        note: "كلمة (كافة) تأتي منصوبة حالاً بعد الاسم المعرّف: الدوائر التابعة للوزارة كافة."
+      },
+      {
+        wrong: "على ضوء",
+        options: ["في ضوء", "على ضؤ", "تحت ضوء"],
+        correct: 0,
+        note: "الصواب: في ضوء التوجيهات."
+      },
+      {
+        wrong: "يرجى تزويدنا",
+        options: ["نرجو تزويدنا", "يرجى منكم تزويدنا", "المأمول تزويدنا"],
+        correct: 0,
+        note: "(نرجو) فعل أمر يُستخدم لمخاطبة الأدنى: نرجو تزويدنا."
+      },
+      {
+        wrong: "باشروا لدينا",
+        options: ["باشروا عملهم المذكور", "باشروا بالعمل لدينا", "تمت مباشرتهم لدينا"],
+        correct: 0,
+        note: "الصواب: باشر عمله المذكور (بدلاً من باشر لدينا)."
+      }
+    ]
+  }
+];
+
+var currentLevelIdx = 0;
+var fixedSet = {};
+
+function renderLevelButtons() {
+  var wrap = document.getElementById('levelSelector');
+  var html = '';
+  for (var idx = 0; idx < gameLevels.length; idx++) {
+    var done = completedLevels.indexOf(idx) !== -1;
+    var activeStyle = (idx === currentLevelIdx) ? 'background:var(--primary);color:#fff;' : '';
+    html += '<button class="btn-outline" style="' + activeStyle + '" onclick="loadLevel(' + idx + ')">' +
+      (done ? '✅' : '📄') + ' المرحلة ' + (idx + 1) + '</button>';
+  }
+  wrap.innerHTML = html;
+}
+
+function loadLevel(idx) {
+  currentLevelIdx = idx;
+  fixedSet = {};
+  renderLevelButtons();
+  var lvl = gameLevels[idx];
+  document.getElementById('levelTitle').textContent = lvl.title;
+  document.getElementById('levelCounter').textContent = 'الأخطاء المصححة: 0 / ' + lvl.errors.length;
+  document.getElementById('docContent').innerHTML = lvl.html;
+  document.getElementById('fixPanel').style.display = 'none';
+
+  var tokens = document.querySelectorAll('#docContent .err-token');
+  for (var i = 0; i < tokens.length; i++) {
+    (function(tok) {
+      tok.addEventListener('click', function() {
+        var errIdx = parseInt(tok.getAttribute('data-idx'), 10);
+        if (fixedSet[errIdx]) return;
+        openFixModal(errIdx);
+      });
+    })(tokens[i]);
+  }
+}
+
+function openFixModal(errIdx) {
+  var lvl = gameLevels[currentLevelIdx];
+  var errObj = lvl.errors[errIdx];
+  var panel = document.getElementById('fixPanel');
+  var prompt = document.getElementById('fixPrompt');
+  var choices = document.getElementById('fixChoices');
+  var feedback = document.getElementById('fixFeedback');
+
+  panel.style.display = 'block';
+  feedback.textContent = '';
+  prompt.innerHTML = 'اختر التصويب الصحيح للعبارة: <span style="color:var(--danger);">"' + errObj.wrong + '"</span>';
+
+  var btns = '';
+  for (var i = 0; i < errObj.options.length; i++) {
+    btns += '<button class="btn-outline" onclick="checkFix(' + errIdx + ', ' + i + ')">' + errObj.options[i] + '</button>';
+  }
+  choices.innerHTML = btns;
+}
+
+function checkFix(errIdx, choiceIdx) {
+  var lvl = gameLevels[currentLevelIdx];
+  var errObj = lvl.errors[errIdx];
+  var feedback = document.getElementById('fixFeedback');
+
+  if (choiceIdx === errObj.correct) {
+    fixedSet[errIdx] = true;
+    var tok = document.querySelector('#docContent .err-token[data-idx="' + errIdx + '"]');
+    tok.textContent = errObj.options[choiceIdx];
+    tok.classList.add('fixed');
+    feedback.style.color = 'var(--success)';
+    feedback.textContent = '✔️ أحسنت! ' + errObj.note;
+    addXP(15);
+
+    var fixedCount = Object.keys(fixedSet).length;
+    document.getElementById('levelCounter').textContent = 'الأخطاء المصححة: ' + fixedCount + ' / ' + lvl.errors.length;
+
+    if (fixedCount === lvl.errors.length) {
+      if (completedLevels.indexOf(currentLevelIdx) === -1) {
+        completedLevels.push(currentLevelIdx);
+        localStorage.setItem('corr_levels', JSON.stringify(completedLevels));
+        addXP(40);
+        updateStatsUI();
+        renderLevelButtons();
+      }
+      var nextBtn = (currentLevelIdx < 3)
+        ? '<button class="btn" onclick="loadLevel(' + (currentLevelIdx + 1) + ')">الانتقال للمرحلة التالية ⬅️</button>'
+        : 'لقد أتممت جميع مراحل التدقيق الإداري!';
+      feedback.innerHTML += '<br><br>🎉 <strong>اكتملت المرحلة بنجاح!</strong> ' + nextBtn;
+    }
+  } else {
+    feedback.style.color = 'var(--danger)';
+    feedback.textContent = '❌ إجابة غير دقيقة حسب ضوابط الكتيب، حاول مرة أخرى.';
+  }
+}
+
+// =========================================================================
+// QUIZ ENGINE
+// =========================================================================
+var quizData = {
+  mcq: [
+    {
+      q: "ما هو مقاس الخط المعتمد لكتابة عنوان المرسل إليه وخانة التوقيع في الكتاب الرسمي؟",
+      opts: ["مقاس (14)", "مقاس (16)", "مقاس (18)", "مقاس (20)"],
+      ans: 2,
+      exp: "يُكتب عنوان المرسل إليه مسوداً (غامق) بمقاس (18)، وكذلك منصب واسم الموقع في خانة التوقيع بمقاس (18)."
+    },
+    {
+      q: "ما هو مقاس الخط المفضل لكتابة نص الكتاب (المتن)، ومقاس خط أصحاب الصور (النسخ)؟",
+      opts: ["المتن (16) والنسخ (14)", "المتن (14) والنسخ (12)", "المتن (18) والنسخ (16)", "المتن (16) والنسخ (16)"],
+      ans: 0,
+      exp: "المتن يُكتب بمقاس (16) مع مسافة Tab بداية كل فقرة، أما مسميات أصحاب الصور فتُكتب بمقاس (14) غير مسوّد."
+    },
+    {
+      q: "إذا تألف الكتاب الرسمي من ثلاث صفحات، فكيف يكون ترقيم الصفحات الصحيح؟",
+      opts: ["كتابة كلمة (يتبع) أسفل كل صفحة", "ترقيم (1-3؛ 2-3؛ 3-3)", "ترقيم (صفحة 1 فقط)", "بدون ترقيم"],
+      ans: 1,
+      exp: "يُستعمل الترقيم (1-3؛ 2-3؛ 3-3) ويُمنع استخدام عبارة (يتبع) لأنها خطأ شائع."
+    },
+    {
+      q: "كيف يُكتب شعار الوزارة في أعلى الكتاب الرسمي؟",
+      opts: ["في الزاوية اليمنى وتحته اسم الدائرة", "في الوسط بحيث يحمل اسم الوزارة ولا تُكتب أي معلومات تحته", "في الزاوية اليسرى فوق التاريخ", "في أسفل الصفحة"],
+      ans: 1,
+      exp: "شعار الوزارة يكون في الوسط بحيث يحمل اسم الوزارة ولا تُكتب أية معلومات تحت الشعار."
+    },
+    {
+      q: "أي العبارات الآتية تُستخدم لاستهلال الأمر الإداري إذا كان مستنداً إلى توصيات لجنة تحقيقية؟",
+      opts: ["إشارة إلى توصيات اللجنة", "بناءً على توصيات اللجنة التحقيقية", "لاحقاً لأمرنا", "تحية طيبة وبعد"],
+      ans: 1,
+      exp: "عبارة (بناءً على) تُستخدم للكتب الصادرة من الجهات العليا أو توصيات الهيئات والمجالس واللجان أو المصلحة العامة."
+    },
+    {
+      q: "كم تبلغ المسافة العمودية المعقولة بين سطور ترويسة الخطابات، والمسافة من اليمين قبل الإشارة لرقم الكتاب عند الإجابة؟",
+      opts: ["الترويسة نصف سنتيمتر تقريباً، والإشارة (1 سم)", "الترويسة (3 سم) والإشارة (5 سم)", "الترويسة (2 سم) والإشارة (0 سم)", "لا توجد مسافات محددة"],
+      ans: 0,
+      exp: "المسافة العمودية بين سطور الترويسة نصف سنتيمتر تقريباً فقط، وعند الإجابة تُترك مسافة (1 سم) من الجهة اليمنى ثم الإشارة إلى رقم الكتاب."
+    }
+  ],
+  fix: [
+    {
+      q: "ما هو التصويب الصحيح لعبارة: (نرافق طيّاً أوليات المعاملة)؟",
+      opts: ["نرافق طي كتابنا هذا أوليات المعاملة", "تجدون مع كتابنا هذا أوليات المعاملة", "نرفق لكم طيّاً أوليات المعاملة", "طياً تجدون أوليات المعاملة"],
+      ans: 1,
+      exp: "يُمنع استخدام عبارة (نرافق طيّاً)، ويُستعاض عنها بـ (تجدون مع كتابنا هذا) أو (نرافق) أو (نرسل)."
+    },
+    {
+      q: "كيف نصحح العبارة: (تقرر منح الذوات المذكورة أسمائهم مكافأة)؟",
+      opts: ["تقرر منح السادة المذكورة أسماؤهم مكافأة", "تقرر منح الذوات المدرجة أسمائهم مكافأة", "تقرر منح السادة المذكورة أسمائهم مكافأة", "تقرر منح الحضرات المذكورة أسماؤهم مكافأة"],
+      ans: 0,
+      exp: "الصواب: (السادة المذكورة أسماؤهم)، فكلمة السادة تشمل الذكور والإناث، والهمزة تُكتب على الواو."
+    },
+    {
+      q: "ما هو الصواب اللغوي بدلاً من: (أحيل الموظف إلى التقاعد لبلوغه السن القانوني)؟",
+      opts: ["أحيل على التقاعد لبلوغه السن القانونية", "أحيل إلى التقاعد لبلوغه السن القانونية", "أحيل على التقاعد لبلوغه السن القانوني", "تمت إحالته إلى التقاعد"],
+      ans: 0,
+      exp: "الصواب: (أحيل على التقاعد) وليس (إلى)، و(السن القانونية) بالتأنيث لأن السن مؤنثة."
+    },
+    {
+      q: "أي الصياغتين أصح إدارياً: (فلان ذو كفاءة في العمل) أم (فلان ذو كفاية في العمل)؟",
+      opts: ["ذو كفاية في العمل؛ لأن الكفاية هي القدرة الحسنة على العمل", "ذو كفاءة في العمل؛ لأن الكفاءة تعني المهارة", "كلاهما صحيح بنفس المعنى", "ذو كفائة في العمل"],
+      ans: 0,
+      exp: "الكفاية هي الطاقة والقدرة الحسنة على أداء العمل، أما الكفاءة فتعني المساواة والمماثلة."
+    },
+    {
+      q: "ما هو البديل الصحيح لعبارة: (جواباً على كتابكم / اعتذر عن التقصير)؟",
+      opts: ["جواباً عن كتابكم / أعتذر من التقصير", "جواباً لكتابكم / أعتذر عن التقصير", "إجابة على كتابكم / أعتذر للتقصير", "رداً على كتابكم / أعتذر من التقصير"],
+      ans: 0,
+      exp: "ورد في الفصل الثالث: الصواب (جواباً عن كتابكم) و(أعتذر من التقصير)."
+    }
+  ],
+  tf: [
+    {
+      q: "يجوز أن يلحق الأمر الوزاري الأمر الإداري في التسلسل الإداري.",
+      opts: ["صح", "خطأ"],
+      ans: 1,
+      exp: "خطأ؛ الأمر الإداري دائماً يلحق الأمر الوزاري ولا يجوز العكس."
+    },
+    {
+      q: "يتميز الإعمام بعدم احتوائه على افتتاحية، ويُكتب في خانة العنوان (م/ إعمام).",
+      opts: ["صح", "خطأ"],
+      ans: 0,
+      exp: "صح؛ الإعمام توجيه لجميع الإدارات يتميز بالإيجاز وعدم احتوائه على افتتاحية."
+    },
+    {
+      q: "تتضمن الأوامر الإدارية تحية افتتاحية وتحية ختامية تماماً مثل الكتب الرسمية.",
+      opts: ["صح", "خطأ"],
+      ans: 1,
+      exp: "خطأ؛ الأوامر الإدارية لا تتضمن تحية افتتاحية أو ختامية."
+    },
+    {
+      q: "يجب أن تتناول المذكرة موضوعاً واحداً فقط وأن تتصف بالإيجاز الشديد.",
+      opts: ["صح", "خطأ"],
+      ans: 0,
+      exp: "صح؛ المذكرة وسيلة سريعة تتناول موضوعاً واحداً فقط بإيجاز ووضوح."
+    },
+    {
+      q: "يجوز تخطي المرجع المباشر في توجيه المخاطبات إذا كان الموضوع مستعجلاً.",
+      opts: ["صح", "خطأ"],
+      ans: 1,
+      exp: "خطأ؛ يُراعى نظام الصلاحيات في توجيه الخطابات ولا يجوز تخطي المرجع المباشر."
+    }
+  ]
+};
+
+var currentQuizMode = 'mcq';
+var qIdx = 0;
+var qScore = 0;
+
+function startQuizMode(mode, cardEl) {
+  currentQuizMode = mode;
+  var cards = document.querySelectorAll('.mode-card');
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].classList.remove('active');
+  }
+  if (cardEl) cardEl.classList.add('active');
+  qIdx = 0;
+  qScore = 0;
+
+  if (mode === 'order') {
+    renderOrderQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+function renderQuestion() {
+  var list = quizData[currentQuizMode];
+  var container = document.getElementById('quizContainer');
+
+  if (qIdx >= list.length) {
+    container.innerHTML =
+      '<div style="text-align:center; padding:20px;">' +
+        '<h3 style="color:var(--primary); font-size:1.5rem; margin-bottom:10px;">🎉 انتهى الاختبار!</h3>' +
+        '<p style="font-size:1.2rem; font-weight:800; margin-bottom:16px;">نتيجتك: ' + qScore + ' من ' + list.length + '</p>' +
+        '<button class="btn" onclick="startQuizMode(\'' + currentQuizMode + '\')">إعادة الاختبار 🔄</button>' +
+      '</div>';
+    return;
+  }
+
+  var item = list[qIdx];
+  var optsHtml = '';
+  for (var i = 0; i < item.opts.length; i++) {
+    optsHtml += '<button class="quiz-option" onclick="answerQuestion(' + i + ', this)">' + item.opts[i] + '</button>';
+  }
+
+  container.innerHTML =
+    '<div style="display:flex; justify-content:space-between; margin-bottom:12px; color:var(--muted); font-weight:700;">' +
+      '<span>السؤال ' + (qIdx + 1) + ' من ' + list.length + '</span>' +
+      '<span>النقاط الحالية: ' + qScore + '</span>' +
+    '</div>' +
+    '<h3 style="margin-bottom:16px; color:var(--text);">' + item.q + '</h3>' +
+    '<div id="qOptions">' + optsHtml + '</div>' +
+    '<div id="qFeedback" class="feedback-box"></div>' +
+    '<div style="margin-top:14px; text-align:left;">' +
+      '<button id="nextQBtn" class="btn" style="display:none;" onclick="qIdx++; renderQuestion();">السؤال التالي ⬅️</button>' +
+    '</div>';
+}
+
+function answerQuestion(choice, btn) {
+  var item = quizData[currentQuizMode][qIdx];
+  var buttons = document.querySelectorAll('#qOptions .quiz-option');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].disabled = true;
+  }
+
+  var fb = document.getElementById('qFeedback');
+  fb.style.display = 'block';
+
+  if (choice === item.ans) {
+    btn.classList.add('correct');
+    qScore++;
+    addXP(10);
+    fb.style.background = 'var(--success-bg)';
+    fb.style.color = 'var(--success)';
+    fb.textContent = '✔️ إجابة صحيحة! ' + item.exp;
+  } else {
+    btn.classList.add('wrong');
+    buttons[item.ans].classList.add('correct');
+    fb.style.background = 'var(--danger-bg)';
+    fb.style.color = 'var(--danger)';
+    fb.textContent = '❌ إجابة خاطئة. ' + item.exp;
+  }
+
+  document.getElementById('nextQBtn').style.display = 'inline-block';
+}
+
+// Ordering Quiz
+var correctOrder = [
+  "١. الترويسة (جمهورية العراق / اسم الوزارة / اسم الدائرة) والشعار والعدد والتاريخ",
+  "٢. عنوان المرسل إليه (في الجهة اليمنى بمقاس ١٨ غامق)",
+  "٣. التحية الافتتاحية ومتن الكتاب (مقاس ١٦ مع ترك مسافة Tab لكل فقرة)",
+  "٤. بيان الغرض من الكتاب والتحية الختامية",
+  "٥. المرافقات (بين المتن والتوقيع من الجهة اليمنى)",
+  "٦. خانة التوقيع (منصب واسم الموقع بمقاس ١٨ والتاريخ)",
+  "٧. نسخة منه إلى (مقاس ١٤ غير مسوّد) واسم الناسخ وتأشيرة سلسلة المراجع"
+];
+
+var currentOrderList = [];
+
+function renderOrderQuiz() {
+  currentOrderList = correctOrder.slice().sort(function() { return Math.random() - 0.5; });
+  drawOrderItems();
+}
+
+function drawOrderItems() {
+  var container = document.getElementById('quizContainer');
+  var itemsHtml = '';
+  for (var idx = 0; idx < currentOrderList.length; idx++) {
+    var cleanText = currentOrderList[idx].replace(/^[١-٧]\.\s/, '');
+    itemsHtml +=
+      '<div class="order-item">' +
+        '<span>' + cleanText + '</span>' +
+        '<div class="order-controls">' +
+          '<button onclick="moveOrder(' + idx + ', -1)" title="أعلى">⬆️</button>' +
+          '<button onclick="moveOrder(' + idx + ', 1)" title="أسفل">⬇️</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  container.innerHTML =
+    '<h3 style="margin-bottom:10px; color:var(--primary);">🧩 رتّب أجزاء الكتاب الرسمي بالتسلسل الصحيح من الأعلى إلى الأسفل:</h3>' +
+    '<div id="orderList">' + itemsHtml + '</div>' +
+    '<button class="btn" style="margin-top:12px;" onclick="checkOrder()">تحقق من الترتيب ✔️</button>' +
+    '<div id="orderFeedback" class="feedback-box"></div>';
+}
+
+function moveOrder(idx, dir) {
+  var target = idx + dir;
+  if (target < 0 || target >= currentOrderList.length) return;
+  var temp = currentOrderList[idx];
+  currentOrderList[idx] = currentOrderList[target];
+  currentOrderList[target] = temp;
+  drawOrderItems();
+}
+
+function checkOrder() {
+  var isRight = true;
+  for (var i = 0; i < currentOrderList.length; i++) {
+    if (currentOrderList[i] !== correctOrder[i]) {
+      isRight = false;
+      break;
+    }
+  }
+  var fb = document.getElementById('orderFeedback');
+  fb.style.display = 'block';
+  if (isRight) {
+    fb.style.background = 'var(--success-bg)';
+    fb.style.color = 'var(--success)';
+    fb.textContent = '🎉 ممتاز! الترتيب الهيكلي للكتاب الرسمي صحيح 100%. (+30 نقطة خبرة)';
+    addXP(30);
+  } else {
+    fb.style.background = 'var(--danger-bg)';
+    fb.style.color = 'var(--danger)';
+    fb.textContent = '❌ الترتيب غير مكتمل بعد، راجع المخطط الهندسي في الدليل التفاعلي وحاول مجدداً.';
+  }
+}
+
+
+// =========================================================================
+// BOOKLET DOWNLOAD GENERATOR
+// =========================================================================
+function downloadBooklet() {
+  var rowsHtml = '';
+  for (var i = 0; i < commonMistakes.length; i++) {
+    rowsHtml += '<tr><td style="color:#b91c1c;font-weight:bold;">' + commonMistakes[i][0] + '</td>' +
+                '<td style="color:#15803d;font-weight:bold;">' + commonMistakes[i][1] + '</td></tr>';
+  }
+
+  var bookletDoc = '<!DOCTYPE html>' +
+    '<html lang="ar" dir="rtl"><head><meta charset="UTF-8">' +
+    '<title>كتيب إعداد المخاطبات والكتب الرسمية</title>' +
+    '<style>' +
+    'body{font-family:Tahoma,Arial,sans-serif;line-height:1.8;color:#1e293b;max-width:900px;margin:24px auto;padding:0 18px;}' +
+    'h1{color:#0f3d3e;text-align:center;border-bottom:3px solid #c89d54;padding-bottom:10px;}' +
+    'h2{color:#0f3d3e;background:#f4ebd9;padding:8px 14px;border-right:5px solid #0f3d3e;margin-top:26px;}' +
+    'ul{padding-right:22px;} li{margin-bottom:8px;}' +
+    'table{width:100%;border-collapse:collapse;margin-top:14px;}' +
+    'th,td{border:1px solid #cbd5e1;padding:9px 12px;text-align:right;}' +
+    'th{background:#0f3d3e;color:#fff;}' +
+    '.credit{margin-top:30px;padding:14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;font-weight:bold;}' +
+    '@media print{.no-print{display:none;}}' +
+    '</style></head><body>' +
+    '<div class="no-print" style="text-align:left;margin-bottom:12px;">' +
+    '<button onclick="window.print()" style="background:#0f3d3e;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:bold;">🖨️ طباعة / حفظ بصيغة PDF</button>' +
+    '</div>' +
+    '<h1>كتيب إعداد المخاطبات والكتب الرسمية</h1>' +
+    '<h2>الفصل الأول: المراسلات الإدارية وأجزاء الكتاب الرسمي</h2>' +
+    '<ul>' +
+    '<li><strong>أنواع المراسلات:</strong> الكتب الرسمية، الإعمام (توجيه لجميع الإدارات بلا افتتاحية ويُكتب م/ إعمام)، والمذكرات (تقارير قصيرة موجزة لموضوع واحد).</li>' +
+    '<li><strong>الترويسة والشعار:</strong> تُكتب في الزاوية اليمنى العليا بالتسلسل (جمهورية العراق / اسم الوزارة / اسم الدائرة) بمسافة عمودية نصف سنتيمتر تقريباً، ويوضع شعار الوزارة في الوسط بدون كتابة تحته، ويُكتب العدد والتاريخ في اليسار.</li>' +
+    '<li><strong>أحجام الخطوط المعتمدة:</strong> عنوان المرسل إليه وخانة التوقيع بمقاس (18) غامق، متن الكتاب بمقاس (16) مع مسافة Tab بداية كل فقرة، ومسميات أصحاب الصور (النسخ) بمقاس (14) غير مسوّد.</li>' +
+    '<li><strong>المرافقات والترقيم:</strong> تُكتب المرافقات بين المتن والتوقيع من اليمين، ويُمنع استخدام عبارة (نرافق طيّاً) أو كلمة (يتبع)، ويُعتمد الترقيم الرقمي (1-3؛ 2-3؛ 3-3).</li>' +
+    '<li><strong>الإجابة والضوابط:</strong> توحيد الموضوع، ترك مسافة (1 سم) من اليمين قبل الإشارة لرقم الكتاب، مراعاة الصلاحيات وعدم تخطي المرجع المباشر، وخلو الكتاب من الورود والزخارف.</li>' +
+    '</ul>' +
+    '<h2>الفصل الثاني: الأوامر الإدارية وضوابط صياغتها</h2>' +
+    '<ul>' +
+    '<li><strong>حالات الإصدار:</strong> التعيين، التقاعد، الفصل، تشكيل اللجان التحقيقية، فرض العقوبات الانضباطية، ومنح المكافآت المالية.</li>' +
+    '<li><strong>التسلسل والتصحيح:</strong> الأمر الإداري يلحق الأمر الوزاري دائماً، وعند تصحيح أمر سابق يُستهل بعبارة (لاحقاً للأمر الإداري المرقم...) ويُمنع قول (لاحقاً لأمرنا).</li>' +
+    '<li><strong>الافتتاح والختام والضمائر:</strong> لا تتضمن الأوامر الإدارية تحية افتتاحية أو ختامية، ويُمنع استخدام ضمير المخاطب (لك/إليك/لكم) ويُستخدم ضمير الغائب (له/إليه/لهم).</li>' +
+    '<li><strong>قواعد الاستهلال:</strong> تُستخدم (استناداً / تنفيذاً / عملاً) للقوانين والقرارات العليا، وتُستخدم (بناءً على) لكتب الجهات العليا وتوصيات اللجان، وتُستبدل (استناداً إلى الصلاحيات المخولة لنا) بـ (عملاً بالصلاحيات المخولة لنا بموجب الأمر...).</li>' +
+    '<li><strong>الجوانب المالية:</strong> كل مكافأة تعني صرفاً وتحتاج إلى أمر من المخول بعد تدقيقها من المدققين الماليين أو المحاسبين القانونيين.</li>' +
+    '</ul>' +
+    '<h2>الفصل الثالث: قاموس الأخطاء الشائعة والصواب الإداري واللغوي</h2>' +
+    '<table><thead><tr><th>❌ العبارة الخاطئة (الشائعة)</th><th>✅ الصواب الإداري واللغوي</th></tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table>' +
+    '<div class="credit">للتواصل : نُفِّذ البرنامج من قِبل الموظف : محمد جمال صاحب — رقم الموبايل : +9647812317227</div>' +
+    '</body></html>';
+
+  var blob = new Blob([bookletDoc], { type: 'text/html;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'كتيب_اعداد_المخاطبات_والكتب_الرسمية.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', function() {
+  updateStatsUI();
+  renderDictionary(commonMistakes);
+  loadDraftScenario();
+  loadLevel(0);
+  startQuizMode('mcq');
+});
+</script>
+</body>
+</html>
